@@ -1,0 +1,15 @@
+services:
+  aether-flow:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    volumes:
+      - aether-data:/app/data   # SQLite user DB persists across deployments
+    environment:
+      NODE_ENV: production
+
+volumes:
+  aether-data:

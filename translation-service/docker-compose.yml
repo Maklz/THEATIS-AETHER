@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  translation-service:
+    build: .
+    container_name: translation-service
+    ports:
+      - "7860:7860"
+    environment:
+      - TRANSLATION_PORT=7860
+      - REDIS_URL=redis://redis:6379/0
+      - MODEL_CACHE=/models
+      - LOG_LEVEL=info
+      - MAX_BATCH=100
+      - MAX_LENGTH=100000
+    volumes:
+      - marian_models:/models
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: translation-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+
+volumes:
+  marian_models:
+  redis_data:

@@ -1,0 +1,48 @@
+{
+  "name": "Aether Flow — Continuous Intelligence OS",
+  "short_name": "Aether Flow",
+  "description": "Continuous Intelligence Operating System. From signal to decision in one continuous flow.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0B0D0F",
+  "theme_color": "#0B0D0F",
+  "categories": ["news", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Threat Stream",
+      "short_name": "Stream",
+      "description": "Open live OSINT feed",
+      "url": "/#stream",
+      "icons": [{ "src": "/favicon.svg", "sizes": "any" }]
+    },
+    {
+      "name": "Geo Risk Map",
+      "short_name": "GeoMap",
+      "description": "View geopolitical risk map",
+      "url": "/#analysis",
+      "icons": [{ "src": "/favicon.svg", "sizes": "any" }]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Aether Flow",
+  "description": "Continuous Intelligence Operating System — From signal to decision in one continuous flow",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
