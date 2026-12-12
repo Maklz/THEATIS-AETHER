@@ -17,7 +17,11 @@ function ephemeralSecret(label: string): string {
   return crypto.randomBytes(32).toString('hex');
 }
 
-export const PORT = 3006;
+const configuredPort = Number.parseInt(process.env.PORT || '3006', 10);
+if (!Number.isInteger(configuredPort) || configuredPort < 1 || configuredPort > 65535) {
+  throw new Error(`Invalid PORT value: ${process.env.PORT}`);
+}
+export const PORT = configuredPort;
 export const WG_INTERFACE = process.env.WG_INTERFACE || 'wg0';
 export const ADMIN_SECRET = process.env.ADMIN_SECRET || ephemeralSecret('ADMIN_SECRET');
 export const JWT_SECRET = process.env.JWT_SECRET || ephemeralSecret('JWT_SECRET');
@@ -37,9 +41,8 @@ export const NLLB_TGT_LANG = process.env.NLLB_TGT_LANG || 'rus_Cyrl';
 
 export const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 export const TELEGRAM_CHANNEL_ID = process.env.TELEGRAM_CHANNEL_ID || '@aetherflow';
-// Mirror every Aether Flow Telegram-channel dispatch to this email address as well
-// (uses the existing SMTP/HTTP mail transport). Defaults to the operator inbox.
-export const TELEGRAM_EMAIL_MIRROR = process.env.TELEGRAM_EMAIL_MIRROR || 'maccromarn@ya.ru';
+// Optional email mirror for Telegram-channel dispatches. Configure via environment only.
+export const TELEGRAM_EMAIL_MIRROR = process.env.TELEGRAM_EMAIL_MIRROR || '';
 
 // abuse.ch API key (free, from your abuse.ch account). Required by ThreatFox and
 // MalwareBazaar community APIs — anonymous queries are rejected (403 / 401).

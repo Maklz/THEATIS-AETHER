@@ -3,13 +3,14 @@ services:
     build: .
     restart: unless-stopped
     ports:
-      - "3000:3000"
+      - "${PORT:-3000}:${PORT:-3000}"
     env_file:
       - .env
     volumes:
-      - aether-data:/app/data   # SQLite user DB persists across deployments
+      - aether-data:/app/data
     environment:
       NODE_ENV: production
+      PORT: ${PORT:-3000}
 
 volumes:
   aether-data:
