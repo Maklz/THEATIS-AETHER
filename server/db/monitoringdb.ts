@@ -12,9 +12,7 @@
 // remain the system of record. The Monitor layer is a sensory/index layer.
 import fs from 'fs';
 import path from 'path';
-import { createRequire } from 'node:module';
 
-const require = createRequire(import.meta.url);
 
 export const MONITOR_STATUSES = ['ACTIVE', 'PAUSED', 'ARCHIVED'] as const;
 
