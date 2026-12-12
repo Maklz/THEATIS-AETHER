@@ -4,5 +4,19 @@ dist/
 coverage/
 .DS_Store
 *.log
+
+# Local secrets. Keep only the documented template in Git.
 .env*
 !.env.example
+
+# Runtime databases and local state.
+data/*.sqlite
+data/*.sqlite3
+data/*.db
+*.sqlite
+*.sqlite3
+*.db
+
+# Local credentials and generated artifacts.
+*.pem
+*.key
