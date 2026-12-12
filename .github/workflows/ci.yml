@@ -10,21 +10,33 @@ permissions:
   contents: read
 
 jobs:
-  verify:
+  typecheck:
+    name: TypeScript check
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
-      - name: Install dependencies
-        run: npm ci
-      - name: TypeScript check
-        run: npm run lint
-      - name: Production build
-        run: npm run build
-      - name: Docker build
-        run: docker build --tag theatis-aether:ci .
+      - run: npm ci
+      - run: npm run lint
+
+  production-build:
+    name: Production build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+  docker-build:
+    name: Docker image build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build --tag theatis-aether:ci .
