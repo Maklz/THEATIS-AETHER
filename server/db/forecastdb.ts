@@ -10,10 +10,8 @@
 // number five minutes later with no trace of what changed or why.
 import fs from 'fs';
 import path from 'path';
-import { createRequire } from 'node:module';
 import { Assessment, ProvenanceSource } from '../services/forecast/assessment';
 
-const require = createRequire(import.meta.url);
 
 export type ForecastStatus = 'ACTIVE' | 'EXPIRED' | 'EVALUATION' | 'OUTCOME';
 export type ForecastOutcome = 'CONFIRMED' | 'PARTIALLY_CONFIRMED' | 'NOT_CONFIRMED' | 'INCONCLUSIVE';
