@@ -35,8 +35,39 @@ jobs:
       - run: npm run build
 
   docker-build:
-    name: Docker image build
+    name: Docker image build and smoke test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: docker build --tag theatis-aether:ci .
+      - name: Build production image
+        run: docker build --tag theatis-aether:ci .
+      - name: Start container and verify HTTP response
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          docker run --detach \
+            --name theatis-aether-smoke \
+            --publish 127.0.0.1:3000:3000 \
+            --env NODE_ENV=production \
+            --env PORT=3000 \
+            --env ADMIN_SECRET=ci-smoke-test-admin-secret \
+            --env JWT_SECRET=ci-smoke-test-jwt-secret \
+            theatis-aether:ci
+          cleanup() {
+            docker logs theatis-aether-smoke || true
+            docker rm --force theatis-aether-smoke >/dev/null 2>&1 || true
+          }
+          trap cleanup EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent --show-error http://127.0.0.1:3000/ >/dev/null; then
+              echo "Container started and returned HTTP success."
+              exit 0
+            fi
+            if [ "$(docker inspect --format='{{.State.Running}}' theatis-aether-smoke)" != "true" ]; then
+              echo "Container exited before becoming ready."
+              exit 1
+            fi
+            sleep 2
+          done
+          echo "Container did not become ready within 60 seconds."
+          exit 1
