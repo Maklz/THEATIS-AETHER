@@ -131,7 +131,7 @@ CREATE TABLE IF NOT EXISTS monitor_anomalies (
         delta         INTEGER NOT NULL DEFAULT 0,
         pct_change    INTEGER NOT NULL DEFAULT 0,
         severity      TEXT NOT NULL DEFAULT 'ANOMALY',
-        window        TEXT NOT NULL DEFAULT '24h',
+        "window" TEXT NOT NULL DEFAULT '24h',
         detected_at   TEXT NOT NULL,
         resolved      INTEGER NOT NULL DEFAULT 0
       );
