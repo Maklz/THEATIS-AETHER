@@ -31,4 +31,4 @@ export const ADMIN_EMAILS = (process.env.ADMIN_EMAILS || '')
 export const FRONTEND_ORIGIN = process.env.FRONTEND_ORIGIN || '*';
 // Absolute origin used to build links inside outgoing email (unsubscribe, "open in platform").
 // Must be a real reachable URL in production — relative links do not work in mail clients.
-export const PUBLIC_BASE_URL = (process.env.PUBLIC_BASE_URL || 'http://localhost:3000').replace(/\\/+$/, '');
+export const PUBLIC_BASE_URL = (process.env.PUBLIC_BASE_URL || 'http://localhost:3000').replace(/\/+$/, '');
