@@ -2,18 +2,9 @@
 // Falls back to the in-memory array when the module is unavailable.
 import fs from 'fs';
 import path from 'path';
-import { createRequire } from 'node:module';
 
-// server.ts runs as an ES module ("type": "module" in package.json), where the bare
-// `require` global does not exist. `node:sqlite`'s DatabaseSync is used synchronously
-// everywhere in this file (every userDb method is sync, and callers — register/login
-// routes — depend on that), so converting to `await import()` would ripple through the
-// whole auth flow. `createRequire` is Node's documented way to get a working synchronous
-// require inside ESM. Without it this silently fell back to the in-memory store on every
-// startup — "node:sqlite unavailable... require is not defined" — so accounts (and now
-// the premium flag added below) never survived a server restart.
-const require = createRequire(import.meta.url);
-
+// The production bundle is CommonJS, so Node's native require is available here.
+// Keep node:sqlite access synchronous to match the authentication routes.
 export interface StoredUser {
   email: string;
   passwordHash: string;
